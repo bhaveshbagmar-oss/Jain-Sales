@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jain Sales | Electronics, Mobiles & Home Appliances</title>
+  <meta name="description" content="Buy mobiles, laptops, TVs, ACs, refrigerators, washing machines and electronics from Jain Sales. Best offers, EMI, exchange and expert support." />
+  <style>
+    :root{
+      --black:#000000;
+      --graphite:#090909;
+      --card:#111111;
+      --card2:#161616;
+      --red:#dc2626;
+      --red2:#ef4444;
+      --crimson:#7f1d1d;
+      --muted:#a1a1aa;
+      --line:rgba(239,68,68,.22);
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--black);color:var(--white);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    .container{max-width:1220px;margin:auto;padding:0 22px}
+    .topbar{background:#030303;border-bottom:1px solid var(--line);color:white;padding:9px 18px;font-size:13px;font-weight:800;text-align:center}
+    .topbar .container{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+    .topbar a{color:#f87171}
+    .header{position:sticky;top:0;z-index:70;background:rgba(0,0,0,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{min-height:78px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brandmark{height:50px;width:50px;border-radius:16px;background:linear-gradient(135deg,var(--red),#050505);display:grid;place-items:center;font-weight:950;box-shadow:0 0 35px rgba(220,38,38,.25);border:1px solid rgba(239,68,68,.35)}
+    .brand b{font-size:18px}.brand span{display:block;font-size:10px;color:#f87171;text-transform:uppercase;letter-spacing:2.4px;font-weight:800;margin-top:2px}
+    .search-wrap{flex:1;display:flex;justify-content:center}
+    .searchbar{position:relative;width:min(520px,100%);height:48px;border-radius:0;border:1px solid rgba(239,68,68,.42);background:#080808;overflow:hidden;box-shadow:0 0 26px rgba(220,38,38,.16)}
+    .searchbar:before{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(220,38,38,.20),transparent);animation:shine 3.4s linear infinite}
+    .searchbar div{position:relative;height:100%;display:flex;align-items:center;gap:12px;padding:0 18px;color:#a1a1aa;font-size:14px;font-weight:750}
+    .navlinks{display:flex;gap:16px;align-items:center}
+    .navlinks a,.mega-trigger{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#d4d4d8;font-weight:950;background:none;border:0;cursor:pointer;padding:0}
+    .navlinks a:hover,.mega-trigger:hover{color:#f87171}
+    .actions{display:flex;align-items:center;gap:8px}
+    .act{border:1px solid rgba(239,68,68,.24);background:#0d0d0d;color:white;padding:10px 13px;border-radius:999px;font-weight:950;cursor:pointer;transition:.25s}
+    .act:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 0 24px rgba(220,38,38,.38)}
+    .whatsapp{background:var(--red);border-color:var(--red);box-shadow:0 0 25px rgba(220,38,38,.25)}
+    .menu-btn{display:none;border:1px solid rgba(239,68,68,.35);background:#0d0d0d;color:white;border-radius:12px;padding:9px 12px;font-size:22px}
+    .mobile{display:none;border-top:1px solid var(--line);padding:16px 22px;background:#000}
+    .mobile .searchbar{width:100%;margin-bottom:14px}.mobile a{display:block;padding:10px 0;color:#d4d4d8;font-weight:800}
+    .mega{position:absolute;left:50%;top:100%;transform:translateX(-50%) translateY(-12px) scale(.98);opacity:0;pointer-events:none;width:min(1180px,94vw);background:rgba(0,0,0,.96);border:1px solid rgba(239,68,68,.24);border-radius:0 0 30px 30px;box-shadow:0 35px 90px rgba(127,29,29,.32);padding:24px;transition:.25s;backdrop-filter:blur(18px)}
+    .mega.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
+    .mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .mega-col{background:#0d0d0d;border:1px solid rgba(239,68,68,.14);border-radius:24px;padding:18px;transition:.25s}
+    .mega-col:hover{transform:translateY(-5px);box-shadow:0 0 34px rgba(220,38,38,.2);border-color:rgba(239,68,68,.55)}
+    .mega-col h3{margin:0 0 12px;color:white}.mega-col div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mega-col a{font-size:13px;color:#8e8e99}.mega-col a:hover{color:#f87171}
+    section{padding:86px 0;position:relative}
+    .hero{overflow:hidden;min-height:760px;display:flex;align-items:center;background:#000}
+    .glow{position:absolute;background:rgba(220,38,38,.25);filter:blur(70px);animation:morph 9s infinite ease-in-out;pointer-events:none}
+    .glow.g1{height:320px;width:320px;left:-80px;top:80px}.glow.g2{height:420px;width:420px;right:-130px;bottom:-130px;animation-delay:-3s}
+    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(220,38,38,.18),transparent 35%),radial-gradient(circle at bottom right,rgba(127,29,29,.26),transparent 38%)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+    .badge{display:inline-flex;border:1px solid rgba(239,68,68,.35);background:rgba(127,29,29,.17);padding:10px 16px;border-radius:999px;color:#fecaca;font-weight:950;box-shadow:0 0 0 rgba(220,38,38,0);animation:pulseGlow 2.6s infinite}
+    h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:24px 0 0;font-weight:950}
+    .lead{font-size:19px;color:#a1a1aa;line-height:1.75;max-width:690px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;padding:15px 24px;border:1px solid rgba(239,68,68,.35);font-weight:950;transition:.25s;cursor:pointer}
+    .btn:before{content:"";position:absolute;inset:0;width:40%;transform:translateX(-140%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transition:.6s}
+    .btn:hover:before{transform:translateX(260%)}.btn:hover{transform:scale(1.05);box-shadow:0 0 28px rgba(220,38,38,.45)}
+    .btn span{position:relative}.btn.red{background:var(--red);border-color:var(--red);color:white}.btn.white{background:white;color:#000;border-color:white}.btn.dark{background:rgba(255,255,255,.06);color:white}
+    .dots{display:flex;gap:8px;margin-top:28px}.dot{height:12px;width:12px;border:0;border-radius:999px;background:rgba(255,255,255,.3);cursor:pointer;transition:.25s}.dot.active{width:42px;background:var(--red)}
+    .hero-card{position:relative;padding:12px;background:rgba(255,255,255,.05);border:1px solid rgba(239,68,68,.22);border-radius:40px;backdrop-filter:blur(14px);box-shadow:0 35px 80px rgba(127,29,29,.28)}
+    .hero-img{height:520px;border-radius:32px;background-size:cover;background-position:center;opacity:.92;transition:.7s;animation:slowZoom 7s infinite alternate}
+    .hero-panel{position:absolute;left:34px;right:34px;bottom:34px;border:1px solid rgba(239,68,68,.25);background:rgba(0,0,0,.76);backdrop-filter:blur(18px);border-radius:28px;padding:20px}
+    .hero-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-panel-grid div{background:rgba(255,255,255,.09);border-radius:18px;padding:12px;font-size:13px;font-weight:950;transition:.25s}.hero-panel-grid div:hover{background:rgba(220,38,38,.22);transform:scale(1.04)}
+    .section-title{text-align:center;max-width:760px;margin:0 auto 46px}.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#f87171;font-weight:950;margin:0 0 13px}
+    h2{font-size:clamp(32px,4vw,54px);line-height:1.12;margin:0;color:white;font-weight:950;letter-spacing:-1.2px}.section-title p{color:#a1a1aa;font-size:18px;line-height:1.75}
+    .dark2{background:#0a0a0a}.cards{display:grid;gap:22px}
+    .cat-grid{grid-template-columns:repeat(4,1fr)}.product-grid{grid-template-columns:repeat(4,1fr)}.deal-grid{grid-template-columns:repeat(3,1fr)}
+    .card{background:#101010;border:1px solid rgba(239,68,68,.20);border-radius:28px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.4);transition:.3s;position:relative}
+    .card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(220,38,38,.09),transparent);opacity:0;transition:.3s;pointer-events:none}
+    .card:hover{transform:translateY(-9px) scale(1.02);border-color:rgba(239,68,68,.65);box-shadow:0 0 45px rgba(220,38,38,.18)}.card:hover:after{opacity:1}
+    .thumb{height:190px;background-size:cover;background-position:center;transition:.7s;position:relative}.card:hover .thumb{transform:scale(1.18)}
+    .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000,transparent 65%);opacity:.65}
+    .body{padding:20px;position:relative}.body h3{margin:0;color:white;font-size:20px}.small-btn{display:inline-flex;margin-top:15px;background:var(--red);color:white;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:950}
+    .timer{max-width:440px;margin:0 auto 38px;background:#000;border:1px solid rgba(239,68,68,.35);border-radius:32px;padding:24px;text-align:center;animation:timerGlow 1.8s infinite;box-shadow:0 0 55px rgba(220,38,38,.16)}
+    .timer b{display:block;font-size:52px;color:var(--red2);letter-spacing:-2px}
+    .badge2{position:absolute;left:14px;top:14px;background:var(--red);color:white;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:950;z-index:3}.tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.8);color:white;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:950;z-index:3}
+    .heart{position:absolute;right:14px;top:14px;height:40px;width:40px;border:1px solid rgba(239,68,68,.3);background:rgba(0,0,0,.8);color:#f87171;border-radius:999px;display:grid;place-items:center;z-index:3;cursor:pointer}
+    .heart.active{background:var(--red);color:white;animation:pop .25s}
+    .product h3{min-height:52px}.category{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#f87171;font-weight:950}.rating{float:right;background:rgba(127,29,29,.32);border:1px solid rgba(239,68,68,.25);border-radius:999px;padding:5px 8px;color:#fecaca;font-size:12px;font-weight:950}.price{font-size:22px;color:white;font-weight:950}.mrp{color:#71717a;text-decoration:line-through;font-weight:800;font-size:14px}
+    .offerline{border:1px solid rgba(239,68,68,.18);background:rgba(127,29,29,.25);border-radius:16px;padding:10px 12px;color:#fecaca;font-size:12px;font-weight:800;margin-top:10px}.emiline{background:#050505;border-radius:16px;padding:10px 12px;color:#d4d4d8;font-size:12px;font-weight:800;margin-top:8px}
+    .compare{display:flex;gap:8px;align-items:center;color:#a1a1aa;font-size:14px;font-weight:800;margin-top:13px}.compare input{accent-color:var(--red)}
+    .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.pbtn{border:0;border-radius:16px;padding:12px;font-weight:950;cursor:pointer;transition:.25s}.pbtn.white{background:white;color:#000}.pbtn.red{background:var(--red);color:white}.pbtn:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(220,38,38,.4)}
+    .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px}.filter{border:1px solid rgba(239,68,68,.24);background:#101010;color:#d4d4d8;border-radius:999px;padding:12px 18px;font-weight:950;cursor:pointer;transition:.25s}.filter:hover,.filter.active{background:var(--red);color:white;box-shadow:0 0 24px rgba(220,38,38,.28)}
+    .offer-grid{grid-template-columns:repeat(3,1fr)}.brand-grid{grid-template-columns:repeat(8,1fr)}.support-grid{grid-template-columns:repeat(4,1fr)}.review-grid{grid-template-columns:repeat(4,1fr)}.blog-grid{grid-template-columns:repeat(3,1fr)}
+    .tile{background:#101010;border:1px solid rgba(239,68,68,.20);border-radius:24px;padding:24px;color:white;font-weight:950;transition:.25s}.tile:hover{transform:translateY(-7px) scale(1.02);border-color:rgba(239,68,68,.65);box-shadow:0 0 42px rgba(220,38,38,.18)}
+    .icon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:rgba(127,29,29,.36);color:#fca5a5;font-size:22px;margin-bottom:16px}
+    .exchange-grid,.store-grid,.contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center}
+    .exchange-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.store-img{height:430px;background:url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1400&q=85') center/cover;border:1px solid rgba(239,68,68,.22);border-radius:32px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+    .store-card{background:#090909;border:1px solid rgba(239,68,68,.20);border-radius:32px;padding:30px}.map{height:170px;border:1px dashed rgba(239,68,68,.55);background:rgba(127,29,29,.15);border-radius:20px;display:grid;place-items:center;color:#fca5a5;font-weight:950;margin-top:22px;text-align:center}
+    .faq-wrap{max-width:900px;margin:auto}.faq{background:#101010;border:1px solid rgba(239,68,68,.20);border-radius:20px;overflow:hidden;margin-bottom:12px}.faq button{width:100%;border:0;background:transparent;color:white;padding:20px 24px;text-align:left;font-weight:950;display:flex;justify-content:space-between;cursor:pointer}.faq span:last-child{color:#f87171}.faq p{margin:0;padding:0 24px 22px;color:#a1a1aa;line-height:1.7}
+    .form{background:#090909;border:1px solid rgba(239,68,68,.22);border-radius:32px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.45)}.form input,.form select,.form textarea{width:100%;background:#111;border:1px solid rgba(239,68,68,.22);color:white;border-radius:18px;padding:16px 18px;margin-bottom:14px;outline:none}.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.16)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form textarea{min-height:120px}
+    footer{background:#030303;border-top:1px solid rgba(239,68,68,.12);padding:52px 0 28px}.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:30px}footer h3,footer h4{color:#f87171}footer p{color:#71717a;line-height:1.8}.copy{border-top:1px solid rgba(239,68,68,.12);margin-top:30px;padding-top:18px;color:#52525b;font-size:14px}
+    .float-whatsapp{position:fixed;right:20px;bottom:20px;z-index:80;background:var(--red);color:white;border-radius:999px;padding:15px 20px;font-weight:950;box-shadow:0 0 35px rgba(220,38,38,.42);animation:whatsappPulse 2s infinite}.back-top{position:fixed;left:20px;bottom:20px;z-index:80;background:#000;border:1px solid rgba(239,68,68,.35);height:48px;width:48px;border-radius:999px;display:grid;place-items:center;font-weight:950;box-shadow:0 0 22px rgba(220,38,38,.16)}
+    @keyframes shine{from{transform:translateX(-140%)}to{transform:translateX(320%)}}
+    @keyframes morph{0%,100%{border-radius:42% 58% 60% 40%;transform:rotate(0) scale(1)}33%{border-radius:64% 36% 42% 58%;transform:rotate(18deg) scale(1.13)}66%{border-radius:46% 54% 35% 65%;transform:rotate(-8deg) scale(.96)}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 28px rgba(220,38,38,.35)}}
+    @keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+    @keyframes timerGlow{0%,100%{box-shadow:0 0 35px rgba(220,38,38,.15);border-color:rgba(239,68,68,.3)}50%{box-shadow:0 0 70px rgba(220,38,38,.38);border-color:rgba(239,68,68,.8)}}
+    @keyframes whatsappPulse{0%,100%{transform:scale(1);box-shadow:0 0 25px rgba(220,38,38,.35)}50%{transform:scale(1.05);box-shadow:0 0 45px rgba(220,38,38,.62)}}
+    @keyframes pop{50%{transform:scale(1.25)}}
+    @media(max-width:1100px){
+      .navlinks,.actions,.search-wrap{display:none}.menu-btn{display:block}.mobile.show{display:block}
+      .hero-grid,.exchange-grid,.store-grid,.contact-grid{grid-template-columns:1fr}
+      .cat-grid,.product-grid,.deal-grid,.offer-grid,.support-grid,.review-grid{grid-template-columns:repeat(2,1fr)}
+      .brand-grid{grid-template-columns:repeat(4,1fr)}.blog-grid{grid-template-columns:1fr 1fr}.mega{display:none}
+    }
+    @media(max-width:650px){
+      .container{padding:0 16px}section{padding:66px 0}.hero{min-height:auto;padding:70px 0}
+      .cat-grid,.product-grid,.deal-grid,.offer-grid,.support-grid,.review-grid,.brand-grid,.blog-grid,.exchange-cards,.footer-grid,.two{grid-template-columns:1fr}
+      .hero-img{height:420px}.hero-panel{left:22px;right:22px;bottom:22px}.hero-panel-grid{grid-template-columns:1fr}
+      .brand span{letter-spacing:1.4px}.brand b{font-size:16px}.topbar .container{gap:9px}.footer-grid{gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Mega Electronics Sale Live | Mobiles • TVs • ACs • Laptops • Appliances</span>
+      <a href="#store">Store Location</a><a href="#contact">Track Order</a><a href="#contact">Call Now</a><a href="#contact">WhatsApp</a><a href="#contact">Service Support</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="brandmark">JS</div>
+        <div><b>Jain Sales</b><span>Mobiles | Electronics | Home Appliances</span></div>
+      </a>
+      <div class="search-wrap"><div class="searchbar"><div><span style="color:#f87171">⌕</span> Search mobiles, TVs, ACs, laptops, appliances…</div></div></div>
+      <nav class="navlinks">
+        <a href="#home">Home</a><a href="#mobiles">Mobiles</a><a href="#products">Laptops</a><a href="#products">Televisions</a><a href="#products">Appliances</a><a href="#products">Audio</a><a href="#products">Kitchen</a>
+        <button class="mega-trigger" onclick="toggleMega()">Mega Menu</button>
+      </nav>
+      <div class="actions">
+        <button class="act">♡</button><button class="act">Compare</button><button class="act">🛒</button><button class="act">Login</button><a class="act whatsapp" href="#contact">WhatsApp</a>
+      </div>
+      <button class="menu-btn" onclick="document.querySelector('.mobile').classList.toggle('show')">☰</button>
+    </div>
+    <div class="mega" id="megaMenu"><div class="mega-grid" id="megaGrid"></div></div>
+    <div class="mobile">
+      <div class="searchbar"><div><span style="color:#f87171">⌕</span> Search mobiles, TVs, ACs, laptops, appliances…</div></div>
+      <a href="#home">Home</a><a href="#mobiles">Mobiles</a><a href="#products">Laptops</a><a href="#products">Televisions</a><a href="#products">Appliances</a><a href="#products">Audio</a><a href="#products">Accessories</a><a href="#offers">Offers</a><a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="glow g1"></div><div class="glow g2"></div>
+      <div class="container hero-grid">
+        <div id="heroText"></div>
+        <div class="hero-card">
+          <div id="heroImg" class="hero-img"></div>
+          <div class="hero-panel">
+            <div class="hero-panel-grid"><div>✓ Call for Best Price</div><div>✓ No Cost EMI</div><div>✓ Exchange Available</div><div>✓ Installation Support</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobiles">
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Shop by Category</p><h2>Explore electronics by category</h2><p>Electronics-only visuals with hover zoom, dark cards and red interaction overlays.</p></div>
+        <div class="cards cat-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section id="deals" class="dark2">
+      <div class="glow" style="left:20%;top:8%;height:300px;width:300px"></div>
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Deal of the Day</p><h2>Deals ending soon</h2><p>Countdown, zooming product cards, red glow overlays, compare option and WhatsApp enquiry.</p></div>
+        <div class="timer"><span class="eyebrow">Ending in</span><b id="timer">04:12:35</b></div>
+        <div class="cards deal-grid" id="dealGrid"></div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Trending Products</p><h2>Best-selling electronics and appliances</h2><p>Central editable product data with placeholder prices, ratings, bank offers and EMI details.</p></div>
+        <div class="filters" id="filters"></div>
+        <div class="cards product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="offers" class="dark2">
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Bank Offers & EMI</p><h2>Flexible payment options for every home</h2><p>Animated offer cards with black-red glow effects for finance, EMI, exchange and cashback highlights.</p></div>
+        <div class="cards offer-grid" id="offerGrid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Shop by Brand</p><h2>Browse popular electronics brands</h2><p>Text-based brand tiles are used as safe placeholders. Replace with logos only when legally allowed.</p></div>
+        <div class="cards brand-grid" id="brandGrid"></div>
+      </div>
+    </section>
+
+    <section class="dark2">
+      <div class="glow" style="right:8%;top:20%;height:340px;width:340px"></div>
+      <div class="container exchange-grid">
+        <div><p class="eyebrow">Exchange & Upgrade</p><h2>Exchange Old Devices. Upgrade to New Technology.</h2><p class="lead">Bring your old mobile, TV, refrigerator or appliance and get exchange benefits on selected products.</p><a class="btn red" href="#contact"><span>Check Exchange Value</span></a></div>
+        <div class="exchange-cards"><div class="tile">🔁 Mobile Exchange</div><div class="tile">🔁 Laptop Exchange</div><div class="tile">🔁 TV Exchange</div><div class="tile">🔁 Appliance Exchange</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Service & Support</p><h2>A reliable electronics buying experience</h2></div>
+        <div class="cards support-grid" id="supportGrid"></div>
+      </div>
+    </section>
+
+    <section id="store" class="dark2">
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Store Experience</p><h2>Visit Jain Sales Store</h2><p>Electronics store visual, local walk-ins, expert consultation and quick WhatsApp enquiry.</p></div>
+        <div class="store-grid">
+          <div class="store-img"></div>
+          <div class="store-card"><h3 style="font-size:28px;margin-top:0">Jain Sales Store</h3><p style="line-height:1.85;color:#a1a1aa">Address: Add store address here<br>Opening Hours: 11:00 AM – 8:30 PM<br>Phone: +91 XXXXX XXXXX<br>WhatsApp: +91 XXXXX XXXXX</p><div class="map">Google Map Embed Placeholder</div><p><a class="btn red" href="#contact"><span>Book Store Visit</span></a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Customer Reviews</p><h2>Trusted by local electronics buyers</h2></div>
+        <div class="cards review-grid" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <section class="dark2">
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">Electronics Buying Guide</p><h2>Buy smarter with expert guidance</h2><p>Educational content helps customers compare technology before visiting the store.</p></div>
+        <div class="cards blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title"><p class="eyebrow">FAQ</p><h2>Common questions before buying</h2></div>
+        <div class="faq-wrap" id="faqWrap"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="dark2">
+      <div class="glow" style="left:5%;top:10%;height:300px;width:300px"></div>
+      <div class="container contact-grid">
+        <div><h2>Need the best electronics deal?</h2><p class="lead">Contact Jain Sales for product enquiry, best price, EMI, exchange, installation support and store visit.</p><p style="line-height:2;color:#d4d4d8">📍 Store Address: Add full address here<br>☎️ Phone: +91 XXXXX XXXXX<br>💬 WhatsApp: +91 XXXXX XXXXX<br>✉️ Email: info@jainsales.com</p></div>
+        <form class="form" onsubmit="event.preventDefault(); alert('Thank you. This is a demo enquiry form. Connect an email/form service before final launch.');">
+          <div class="two"><input placeholder="Your Name" required><input placeholder="Mobile / WhatsApp" required></div>
+          <select><option>Select Requirement</option><option>Mobile Phone</option><option>Laptop</option><option>Television</option><option>Home Appliance</option><option>EMI / Finance</option><option>Exchange Offer</option></select>
+          <textarea placeholder="Tell us your requirement"></textarea>
+          <button class="btn red" style="width:100%"><span>Submit Enquiry</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><h3>Jain Sales</h3><p>Your trusted destination for mobiles, electronics and home appliances.</p><p>Prices, offers and product availability are indicative and subject to final store confirmation.</p></div>
+      <div><h4>Quick Links</h4><p>Home<br>Offers<br>Store Visit<br>Contact<br>Service Support</p></div>
+      <div><h4>Categories</h4><p>Mobiles<br>Laptops<br>Televisions<br>Appliances<br>Audio</p></div>
+      <div><h4>Legal & Support</h4><p>Privacy Policy<br>Terms<br>Return Policy<br>Warranty Policy<br>Instagram • Facebook • YouTube</p></div>
+    </div>
+    <div class="container copy">© 2026 Jain Sales. All rights reserved.</div>
+  </footer>
+
+  <a class="float-whatsapp" href="#contact">WhatsApp</a>
+  <a class="back-top" href="#home">↑</a>
+
+  <script>
+    const img={
+      heroElectronics:"https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1600&q=85",
+      heroMobile:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=85",
+      heroTv:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1600&q=85",
+      heroAppliance:"https://images.unsplash.com/photo-1586208958839-06c17cacdf08?auto=format&fit=crop&w=1600&q=85",
+      smartphone:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85",
+      laptop:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+      tv:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85",
+      fridge:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=85",
+      washing:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85",
+      ac:"https://images.unsplash.com/photo-1631545806609-1f661132dcfd?auto=format&fit=crop&w=900&q=85",
+      earbuds:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+      soundbar:"https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=85",
+      smartwatch:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+      kitchen:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85",
+      gaming:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=85",
+      camera:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",
+      personal:"https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=85",
+      mixer:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=85",
+      powerbank:"https://images.unsplash.com/photo-1609592806596-4d8b5f6c77c5?auto=format&fit=crop&w=900&q=85",
+      keyboard:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85"
+    };
+    const heroSlides=[
+      ["Upgrade Your Home with Smart Electronics","Discover mobiles, TVs, laptops and appliances at exciting Jain Sales offers.","Shop Latest Deals",img.heroElectronics,"Mega Electronics Sale"],
+      ["Big Savings on Smartphones & Accessories","Find 5G phones, chargers, earbuds, power banks and more.","Explore Mobiles",img.heroMobile,"5G Phones • Accessories"],
+      ["Bring Home Smart TVs & Entertainment","Premium viewing experience with smart TVs, soundbars and streaming devices.","Shop Televisions",img.heroTv,"Smart TV Deals"],
+      ["Appliances That Make Life Easier","Refrigerators, washing machines, ACs, kitchen appliances and more.","View Appliances",img.heroAppliance,"Home Upgrade Offers"]
+    ];
+    const categories=[
+      ["Smartphones",img.smartphone],["Laptops",img.laptop],["Televisions",img.tv],["Refrigerators",img.fridge],["Washing Machines",img.washing],["Air Conditioners",img.ac],
+      ["Audio Devices",img.earbuds],["Smartwatches",img.smartwatch],["Kitchen Appliances",img.kitchen],["Gaming Accessories",img.gaming],["Cameras",img.camera],["Personal Care Electronics",img.personal]
+    ];
+    const megaMenu=[
+      ["Mobiles & Tablets",["Smartphones","5G Phones","Tablets","Feature Phones","Mobile Accessories","Chargers","Power Banks"]],
+      ["Computers & Laptops",["Laptops","Gaming Laptops","Desktops","Monitors","Printers","Keyboards","Mouse","Laptop Bags"]],
+      ["Televisions & Entertainment",["Smart TVs","QLED TVs","OLED TVs","LED TVs","Soundbars","Streaming Devices","Projectors"]],
+      ["Home Appliances",["Refrigerators","Washing Machines","Air Conditioners","Water Purifiers","Air Coolers","Fans","Vacuum Cleaners"]],
+      ["Kitchen Appliances",["Mixer Grinders","Juicers","Electric Kettles","Air Fryers","Microwave Ovens","Induction Cooktops","Toasters"]],
+      ["Audio & Wearables",["Bluetooth Speakers","Neckbands","TWS Earbuds","Headphones","Smartwatches","Fitness Bands"]]
+    ];
+    const products=[
+      {id:1,name:"5G Smartphone 128GB",category:"Mobiles",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.5",image:img.smartphone,badge:"Bestseller",bankOffer:"Bank offer available",emi:"No Cost EMI available"},
+      {id:2,name:"Gaming Laptop 16GB RAM",category:"Laptops",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.6",image:img.laptop,badge:"Performance Pick",bankOffer:"Card discount available",emi:"EMI starts soon"},
+      {id:3,name:"55-inch Smart QLED TV",category:"TVs",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.7",image:img.tv,badge:"Big Screen Deal",bankOffer:"Exchange bonus available",emi:"No Cost EMI available"},
+      {id:4,name:"Double Door Refrigerator",category:"Appliances",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.4",image:img.fridge,badge:"Family Choice",bankOffer:"UPI cashback available",emi:"Zero down payment option"},
+      {id:5,name:"Front Load Washing Machine",category:"Appliances",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.3",image:img.washing,badge:"Home Essential",bankOffer:"Bank offer available",emi:"Easy EMI available"},
+      {id:6,name:"1.5 Ton Inverter AC",category:"Appliances",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.6",image:img.ac,badge:"Summer Ready",bankOffer:"Card discount available",emi:"No Cost EMI available"},
+      {id:7,name:"TWS Earbuds",category:"Audio",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.2",image:img.earbuds,badge:"Hot Deal",bankOffer:"Bank offer available",emi:"EMI available"},
+      {id:8,name:"Bluetooth Soundbar",category:"Audio",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.5",image:img.soundbar,badge:"Cinema Sound",bankOffer:"Exchange bonus",emi:"Easy EMI available"},
+      {id:9,name:"Mixer Grinder",category:"Kitchen",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.1",image:img.mixer,badge:"Kitchen Pick",bankOffer:"UPI cashback",emi:"EMI available"},
+      {id:10,name:"Smartwatch",category:"Accessories",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.4",image:img.smartwatch,badge:"New Arrival",bankOffer:"Bank offer available",emi:"EMI available"},
+      {id:11,name:"Power Bank",category:"Accessories",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.0",image:img.powerbank,badge:"Travel Essential",bankOffer:"Cashback available",emi:"EMI available"},
+      {id:12,name:"Wireless Keyboard Mouse Combo",category:"Accessories",brand:"Brand Name",mrp:"₹____",price:"₹____",discount:"__% Off",rating:"4.3",image:img.keyboard,badge:"Work Ready",bankOffer:"Bank offer available",emi:"EMI available"}
+    ];
+    const brands=["Samsung","Apple","OnePlus","Vivo","Oppo","Xiaomi","LG","Sony","HP","Dell","Lenovo","Whirlpool","Godrej","Haier","Bosch","Philips"];
+    const offers=["No Cost EMI Available","Debit/Credit Card Offers","UPI Cashback","Exchange Bonus","Bajaj Finance Available","Zero Down Payment Options"];
+    const support=["Genuine Products","Manufacturer Warranty","Installation Support","Easy EMI","Expert Guidance","After-sales Assistance","Store Pickup","Fast Local Delivery"];
+    const icons=["✅","🛡️","🛠️","💳","👨‍💼","🎧","🏬","🚚"];
+    const guides=["How to Choose the Right Smartphone","QLED vs OLED vs LED TV Explained","1 Ton vs 1.5 Ton AC: Which One to Buy?","Front Load vs Top Load Washing Machine","Laptop Buying Guide for Students","Best Kitchen Appliances for Modern Homes"];
+    const reviews=[
+      ["Rohit Jain","Mobile Buyer","Good guidance and quick WhatsApp support. I could compare models easily before visiting the store."],
+      ["Pooja Agrawal","TV Buyer","The team explained screen size, warranty and installation clearly. Very professional experience."],
+      ["Amit Verma","AC Buyer","Helpful store team, EMI option and installation support made the purchase convenient."],
+      ["Neha Sharma","Refrigerator Buyer","Transparent pricing and good product suggestions for our family requirement."]
+    ];
+    const faqs=[
+      ["Do you provide original branded products?","Yes, the website is designed for original branded electronics and appliances. Final brand and model details should be confirmed at store level."],
+      ["Is manufacturer warranty available?","Manufacturer warranty can be highlighted product-wise as per actual brand terms."],
+      ["Do you offer EMI?","Yes, EMI, no-cost EMI and finance options can be displayed depending on available schemes."],
+      ["Can I buy through WhatsApp?","Yes, customers can enquire and request best price or order support through WhatsApp."],
+      ["Do you provide home delivery?","Delivery availability can be shown based on local area and product category."],
+      ["Do you provide installation support?","Installation support can be offered for eligible TVs, ACs and appliances as per brand/store policy."],
+      ["Are prices updated daily?","Prices and offers are indicative and should be confirmed before purchase."],
+      ["Can I exchange my old appliance?","Exchange benefits can be offered on selected products after condition and value assessment."]
+    ];
+    const $=id=>document.getElementById(id);
+    let currentSlide=0, activeFilter="All", seconds=15155;
+
+    function toggleMega(){ $("megaMenu").classList.toggle("show") } window.toggleMega=toggleMega;
+    $("megaGrid").innerHTML=megaMenu.map(([title,items])=>`<div class="mega-col"><h3>${title}</h3><div>${items.map(i=>`<a href="#products">${i}</a>`).join("")}</div></div>`).join("");
+
+    function renderHero(){
+      const [title,text,cta,image,badge]=heroSlides[currentSlide];
+      $("heroText").style.animation="none"; void $("heroText").offsetWidth; $("heroText").style.animation="fadeIn .5s";
+      $("heroText").innerHTML=`<div class="badge">⚡ ${badge}</div><h1>Jain Sales - Mobiles, Electronics & Home Appliances Store</h1><p class="lead">${text}</p><div class="hero-actions"><a class="btn red" href="#deals"><span>${cta}</span></a><a class="btn dark" href="#store"><span>Visit Store</span></a><a class="btn white" href="#contact"><span>WhatsApp Best Deal</span></a></div><div class="dots">${heroSlides.map((_,i)=>`<button class="dot ${i===currentSlide?"active":""}" onclick="setSlide(${i})"></button>`).join("")}</div>`;
+      $("heroImg").style.backgroundImage=`url('${image}')`;
+    }
+    window.setSlide=function(i){currentSlide=i;renderHero()}
+    setInterval(()=>{currentSlide=(currentSlide+1)%heroSlides.length;renderHero()},4500);
+
+    $("categoryGrid").innerHTML=categories.map(([name,image])=>`<article class="card"><div class="thumb" style="background-image:url('${image}')" aria-label="${name}"></div><div class="body"><h3>${name}</h3><a class="small-btn" href="#products">Explore</a></div></article>`).join("");
+
+    function productCard(p){
+      return `<article class="card product"><div class="thumb" style="background-image:url('${p.image}')" aria-label="${p.name}"><span class="badge2">${p.discount}</span><span class="tag">${p.badge}</span><button class="heart" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'♥':'♡'">♡</button></div><div class="body"><span class="category">${p.category}</span><span class="rating">★ ${p.rating}</span><h3>${p.name}</h3><p style="color:#71717a;font-weight:800">${p.brand}</p><div><span class="price">${p.price}</span> <span class="mrp">${p.mrp}</span></div><div class="offerline">${p.bankOffer}</div><div class="emiline">${p.emi}</div><label class="compare"><input type="checkbox"> Compare</label><div class="product-actions"><button class="pbtn white">Add to Cart</button><button class="pbtn red">WhatsApp</button></div></div></article>`
+    }
+
+    function renderFilters(){
+      const filters=["All","Mobiles","Laptops","TVs","Audio","Appliances","Kitchen","Accessories"];
+      $("filters").innerHTML=filters.map(f=>`<button onclick="setFilter('${f}')" class="filter ${activeFilter===f?"active":""}">${f}</button>`).join("");
+    }
+    window.setFilter=function(f){activeFilter=f;renderFilters();renderProducts()}
+    function renderProducts(){
+      const data=activeFilter==="All"?products:products.filter(p=>p.category===activeFilter);
+      $("productGrid").innerHTML=data.map(productCard).join("");
+    }
+    $("dealGrid").innerHTML=products.slice(0,6).map(productCard).join("");
+    renderFilters();renderProducts();
+
+    $("offerGrid").innerHTML=offers.map((o,i)=>`<div class="tile"><span class="icon">${["💳","🏦","💸","🔁","📄","⚡"][i]}</span><h3>${o}</h3><p style="color:#a1a1aa;line-height:1.7">Check eligible products and final finance terms at Jain Sales before purchase.</p></div>`).join("");
+    $("brandGrid").innerHTML=brands.map(b=>`<div class="tile" style="text-align:center;padding:18px">${b}</div>`).join("");
+    $("supportGrid").innerHTML=support.map((s,i)=>`<div class="tile"><span class="icon">${icons[i]}</span>${s}</div>`).join("");
+    $("reviewGrid").innerHTML=reviews.map(([n,t,txt])=>`<div class="tile"><p style="color:#f87171">★★★★★</p><p style="color:#a1a1aa;line-height:1.7">“${txt}”</p><b>${n}</b><p style="color:#f87171;font-weight:800">${t}</p></div>`).join("");
+    $("blogGrid").innerHTML=guides.map(g=>`<article class="tile"><p class="eyebrow">Guide</p><h3>${g}</h3><a class="small-btn" href="#contact">Read More</a></article>`).join("");
+    $("faqWrap").innerHTML=faqs.map(([q,a],i)=>`<div class="faq"><button onclick="toggleFaq(${i})"><span>${q}</span><span id="sign${i}">${i===0?"−":"+"}</span></button><p id="ans${i}" style="display:${i===0?"block":"none"}">${a}</p></div>`).join("");
+    window.toggleFaq=function(i){const a=$("ans"+i),s=$("sign"+i),open=a.style.display!=="none";a.style.display=open?"none":"block";s.textContent=open?"+":"−"}
+
+    function tick(){
+      seconds=seconds>0?seconds-1:15155;
+      const h=String(Math.floor(seconds/3600)).padStart(2,"0"),m=String(Math.floor((seconds%3600)/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");
+      $("timer").textContent=`${h}:${m}:${s}`;
+    }
+    setInterval(tick,1000);
+    renderHero();
+
+    // simple scroll reveal
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform="translateY(0)"}}),{threshold:.08});
+    document.querySelectorAll(".card,.tile,.section-title,.store-card,.store-img,.form").forEach(el=>{el.style.opacity=.0;el.style.transform="translateY(24px)";el.style.transition="opacity .6s ease, transform .6s ease";observer.observe(el)});
+  </script>
+</body>
+</html>
